@@ -74,9 +74,13 @@ class PlacesController {
     private function getMapData($placesModule, Individual $indi): stdClass {
         $class = new ReflectionClass($placesModule);
         $getPersonalFactsMethod = $class->getMethod('getPersonalFacts');
-        $getPersonalFactsMethod->setAccessible(true);
+        //deprecated, may cause exception, in any case:
+        //ReflectionMethod::invoke() works on a non-public method without this since PHP 8.1.
+        //$getPersonalFactsMethod->setAccessible(true);
         $summaryDataMethod = $class->getMethod('summaryData');
-        $summaryDataMethod->setAccessible(true);
+        //deprecated, may cause exception, in any case:
+        //ReflectionMethod::invoke() works on a non-public method without this since PHP 8.1.
+        //$summaryDataMethod->setAccessible(true);
 
         //$placesModule->getPersonalFacts($indi);
         $facts = $getPersonalFactsMethod->invoke($placesModule, $indi);
@@ -125,9 +129,13 @@ class PlacesController {
     private function hasMapData($placesModule, Individual $indi): bool {
         $class = new ReflectionClass($placesModule);
         $getPersonalFactsMethod = $class->getMethod('getPersonalFacts');
-        $getPersonalFactsMethod->setAccessible(true);
-        $summaryDataMethod = $class->getMethod('summaryData');
-        $summaryDataMethod->setAccessible(true);
+        //deprecated, may cause exception, in any case:
+        //ReflectionMethod::invoke() works on a non-public method without this since PHP 8.1.
+        //$getPersonalFactsMethod->setAccessible(true);
+        //$summaryDataMethod = $class->getMethod('summaryData');
+        //deprecated, may cause exception, in any case:
+        //ReflectionMethod::invoke() works on a non-public method without this since PHP 8.1.
+        //$summaryDataMethod->setAccessible(true);
 
         //$placesModule->getPersonalFacts($indi);
         $facts = $getPersonalFactsMethod->invoke($placesModule, $indi);

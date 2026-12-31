@@ -22,11 +22,16 @@ use Fisharebest\Webtrees\Tree;
  * @var string       $content
  * @var Place|null   $current
  * @var string       $events_link
+ * @var string       $leaves_link
+ * @var string       $leaves_url
  * @var Place        $place
  * @var string       $title
  * @var Tree         $tree
  * @var string       $world_url
  */
+
+$leaves_link = $leaves_link ?? '';
+$leaves_url  = $leaves_url ?? '';
 
 ?>
 
@@ -75,6 +80,13 @@ use Fisharebest\Webtrees\Tree;
             <?php if ($events_link !== '') : ?>
                 <a class="formField" href= <?= e($events_link) ?>>
                     <?= MoreI18N::xlate('View table of events occurring in %s', $place->fullName()) ?>
+                </a>
+                |
+            <?php endif ?>
+
+            <?php if ($leaves_url !== '') : ?>
+                <a href="<?= e($leaves_url) ?>">
+                    <?= $leaves_link ?>
                 </a>
                 |
             <?php endif ?>
